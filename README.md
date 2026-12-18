@@ -2,6 +2,8 @@
 
 A free colour contrast and text size checker for designers. Pick a text colour, a background colour and a text size, and Readable tells you whether people will be able to read it, following [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 
+**Try it:** https://yaldaikbal-droid.github.io/readable/
+
 It runs entirely in your browser. No sign-up, no tracking, and no colour ever leaves your computer.
 
 ## What it does
