@@ -242,7 +242,8 @@ input[type="range"] {
   left: 0.5rem;
   font-size: var(--step--1);
   line-height: 1.25;
-  max-width: 9rem;
+  width: max-content;
+  max-width: 8.5rem;
 }
 
 .marker {
