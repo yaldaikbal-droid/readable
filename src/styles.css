@@ -243,7 +243,7 @@ input[type="range"] {
   font-size: var(--step--1);
   line-height: 1.25;
   width: max-content;
-  max-width: 8.5rem;
+  max-width: 7.25rem;
 }
 
 .marker {
@@ -438,6 +438,10 @@ input[type="range"] {
   font-size: var(--step--1);
 }
 .colophon p { max-width: var(--measure); margin: 0 0 0.5rem; }
+
+@media (max-width: 72rem) {
+  .notch .long { display: none; }
+}
 
 @media (max-width: 48rem) {
   .bench { grid-template-columns: 1fr; }
