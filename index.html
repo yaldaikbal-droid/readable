@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Readable: a contrast and text size checker</title>
+  <meta name="claude:search" content="A colour contrast checker for designers. Pick a text and background colour and a text size, and see the WCAG contrast ratio on a ruler, which levels pass, and the closest colours that would pass. Paste a palette to see every pair in a grid. Similar to WebAIM's contrast checker.">
+  <meta name="description" content="Check whether your text and background colours are readable, following WCAG 2.2. Free, open source, runs in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <a class="skip" href="#controls">Skip to the colour controls</a>
+
+  <header class="masthead">
+    <h1>Readable</h1>
+    <p>Check whether your text can be read on its background, before you hand off the design.</p>
+  </header>
+
+  <main>
+    <section class="bench" aria-label="Contrast check">
+      <form id="controls" class="controls" autocomplete="off">
+        <div class="field color-field">
+          <label for="fg-text">Text colour</label>
+          <div class="color-pair">
+            <input type="color" id="fg-picker" value="#5b6b7f" aria-label="Pick text colour">
+            <input type="text" id="fg-text" value="#5b6b7f" spellcheck="false" inputmode="text" aria-describedby="fg-error">
+          </div>
+          <p class="error" id="fg-error" role="alert"></p>
+        </div>
+
+        <button type="button" id="swap" class="swap">Swap colours</button>
+
+        <div class="field color-field">
+          <label for="bg-text">Background colour</label>
+          <div class="color-pair">
+            <input type="color" id="bg-picker" value="#ffffff" aria-label="Pick background colour">
+            <input type="text" id="bg-text" value="#ffffff" spellcheck="false" aria-describedby="bg-error">
+          </div>
+          <p class="error" id="bg-error" role="alert"></p>
+        </div>
+
+        <div class="field size-field">
+          <label for="size">Text size in pixels</label>
+          <div class="size-pair">
+            <input type="range" id="size-range" min="10" max="72" step="1" value="16" aria-label="Text size slider">
+            <input type="number" id="size" min="6" max="200" step="0.5" value="16">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="weight">Font weight</label>
+          <select id="weight">
+            <option value="300">300 Light</option>
+            <option value="400" selected>400 Regular</option>
+            <option value="500">500 Medium</option>
+            <option value="600">600 Semibold</option>
+            <option value="700">700 Bold</option>
+            <option value="800">800 Extra bold</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="specimen" id="specimen">
+        <p class="specimen-text" id="specimen-text" contenteditable="true" spellcheck="false" aria-label="Sample text, you can edit it">Booking confirmed. Your guide will meet you at the main gate at 9:00.</p>
+        <p class="specimen-note" id="size-note"></p>
+      </div>
+    </section>
+
+    <section class="ruler-wrap" aria-labelledby="ratio-heading">
+      <h2 id="ratio-heading" class="visually-hidden">Contrast ratio</h2>
+      <div class="ruler" id="ruler">
+        <div class="ruler-track" aria-hidden="true">
+          <span class="notch" style="--at: var(--pos-3)"><span>3:1<span class="long"> large text and icons</span></span></span>
+          <span class="notch" style="--at: var(--pos-45)"><span>4.5:1<span class="long"> body text</span></span></span>
+          <span class="notch" style="--at: var(--pos-7)"><span>7:1<span class="long"> enhanced</span></span></span>
+          <span class="marker" id="marker"></span>
+        </div>
+        <p class="ratio" aria-live="polite"><span id="ratio-value">5.42</span><span class="ratio-unit">:1</span></p>
+        <p class="ruler-scale" aria-hidden="true"><span>1:1 no contrast</span><span>21:1 black on white</span></p>
+      </div>
+    </section>
+
+    <section class="results" aria-labelledby="results-heading">
+      <h2 id="results-heading">What this pair passes</h2>
+      <ul class="checks" id="checks"></ul>
+      <div class="fixes" id="fixes"></div>
+    </section>
+
+    <section class="palette" aria-labelledby="palette-heading">
+      <h2 id="palette-heading">Check a whole palette</h2>
+      <p class="lead">Paste your colours, one per line or separated by commas. Every pair gets its ratio, so you can see which combinations are safe for text.</p>
+      <label for="palette-input" class="visually-hidden">Palette colours</label>
+      <textarea id="palette-input" rows="4" spellcheck="false">#13233a, #5b6b7f, #e8ecef, #ffffff, #17703f, #f5d04a</textarea>
+      <p class="error" id="palette-error" role="alert"></p>
+      <div class="matrix-scroll" tabindex="0" aria-label="Palette contrast table">
+        <table class="matrix" id="matrix"></table>
+      </div>
+      <p class="legend">
+        <span class="chip chip-aaa">7 and up: any text</span>
+        <span class="chip chip-aa">4.5 and up: body text</span>
+        <span class="chip chip-large">3 and up: large text and icons only</span>
+        <span class="chip chip-fail">Under 3: decoration only</span>
+      </p>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>Ratios follow the WCAG 2.2 formula and are rounded down, so a 4.499 never shows as a pass. Everything runs in your browser; no colour leaves your computer.</p>
+    <p>Set in Atkinson Hyperlegible, a typeface made by the Braille Institute for low-vision readers. Open source under the MIT licence.</p>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
